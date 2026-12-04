@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ATHENA · Sua nuvem de fotos e vídeos, no seu servidor</title>
-<meta name="description" content="ATHENA é uma nuvem própria de fotos, vídeos e arquivos: backup automático do celular, criptografia por conta, álbuns, links compartilhados e um console de administração. App Android e servidor próprio.">
+<title>ATHENA · Sua nuvem privada de fotos e vídeos</title>
+<meta name="description" content="ATHENA é uma nuvem privada de fotos, vídeos e arquivos: backup automático do celular, criptografia por conta, álbuns e links compartilhados. App Android.">
 <meta name="theme-color" content="#05030f">
 <meta property="og:title" content="ATHENA · Sua nuvem de fotos e vídeos">
-<meta property="og:description" content="Backup automático, criptografia por conta, álbuns e links compartilhados, tudo no seu servidor.">
+<meta property="og:description" content="Backup automático, criptografia por conta, álbuns e links compartilhados.">
 <meta property="og:image" content="https://marcioschuenk.github.io/athena-releases/assets/inicio.webp">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -70,9 +70,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);fon
 
 <header class="hero"><div class="wrap">
 <img class="logo" src="assets/logo.svg" alt="Logo do ATHENA">
-<span class="tag">Nuvem própria · Android + servidor</span>
-<h1>Suas fotos e vídeos, <em>no seu servidor</em>.</h1>
-<p class="lead">O ATHENA guarda automaticamente o que você grava e fotografa, organiza em álbuns, deixa compartilhar por link e protege tudo com criptografia. Sem mensalidade, sem terceiros.</p>
+<span class="tag">Nuvem privada · app Android</span>
+<h1>Suas fotos e vídeos, <em>na sua nuvem privada</em>.</h1>
+<p class="lead">O ATHENA guarda automaticamente o que você grava e fotografa, organiza em álbuns, deixa compartilhar por link e protege tudo com criptografia. Tudo fica no servidor do ATHENA, sem anúncios e sem terceiros.</p>
 <div class="cta"><a class="btn p" id="dl" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest/download/athena.apk"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar o app para Android</a>
 <a class="btn s" href="#como-funciona">Como funciona</a></div>
 <p class="meta" id="ver">Android 10 ou superior · atualização automática</p>
@@ -102,43 +102,43 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);fon
 <li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Progresso ao vivo</b> com arquivo atual, velocidade e fila.</span></li>
 <li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Temas escuro, claro ou automático</b> e tamanho de letra ajustável.</span></li>
 <li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Alertas úteis</b>: servidor fora do ar, cota perto do limite, disco cheio.</span></li>
-<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Várias contas</b> no mesmo servidor, cada uma com sua cota.</span></li></ul></div>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Cada pessoa com a sua conta</b>, o seu espaço e a sua chave de criptografia.</span></li></ul></div>
 <div class="shot"><div class="phone"><img src="assets/ajustes.webp" alt="Tela de ajustes do app" loading="lazy"></div></div>
 </div></section>
 
 <section id="como-funciona"><div class="wrap">
 <span class="eyebrow">Como funciona</span><h2>Do celular ao seu servidor, em quatro passos</h2>
-<p class="sub">O ATHENA tem duas partes: o <b>servidor</b>, que roda no seu computador ou mini-servidor (Docker), e o <b>app Android</b>.</p>
+<p class="sub">Você usa o <b>app Android</b> e ele conversa com o servidor do ATHENA, onde ficam os seus arquivos. O acesso é por convite: a conta é criada pelo administrador.</p>
 <div class="steps">
-<div class="step"><h3>Suba o servidor</h3><p>Rode o ATHENA com Docker em casa ou na empresa. Todo o estado fica numa pasta, então migrar é copiar e subir de novo.</p></div>
-<div class="step"><h3>Instale o app e entre</h3><p>Baixe o APK, abra e entre com o usuário que o administrador criou. No primeiro acesso você define sua senha.</p></div>
+<div class="step"><h3>Receba sua conta</h3><p>O administrador cria seu usuário e a cota de espaço. Não há cadastro público: só entra quem foi convidado.</p></div>
+<div class="step"><h3>Instale o app e entre</h3><p>Baixe o APK, abra e entre com o usuário recebido. No primeiro acesso você define a sua própria senha.</p></div>
 <div class="step"><h3>Escolha as pastas</h3><p>Selecione câmera, WhatsApp, downloads ou qualquer pasta. O app calcula o espaço e mostra o que vai enviar.</p></div>
 <div class="step"><h3>Pronto: backup contínuo</h3><p>Cada arquivo é identificado pelo SHA-256: o app envia só o que falta e o servidor confere a integridade, sem duplicar.</p></div>
 </div>
-<div class="diagram"><div class="node"><b>Seu celular</b><span>app ATHENA</span></div><span class="arrow">→</span><div class="node"><b>Conexão segura</b><span>HTTPS · túnel</span></div><span class="arrow">→</span><div class="node"><b>Seu servidor</b><span>dados criptografados</span></div></div>
+<div class="diagram"><div class="node"><b>Seu celular</b><span>app ATHENA</span></div><span class="arrow">→</span><div class="node"><b>Conexão segura</b><span>HTTPS · túnel</span></div><span class="arrow">→</span><div class="node"><b>Servidor ATHENA</b><span>dados criptografados</span></div></div>
 </div></section>
 
 <section id="seguranca" class="sec"><div class="wrap">
 <span class="eyebrow">Segurança e privacidade</span><h2>Seus arquivos são seus, e só seus</h2>
-<p class="sub">Pensado para que a pessoa que administra o servidor não precise (nem consiga) ver o que os outros guardam.</p>
+<p class="sub">Pensado para que nem quem administra o servidor consiga ver o que os outros guardam.</p>
 <div class="grid g3">
 <div class="card"><h3>Criptografia por conta</h3><p>AES-256-GCM, com uma chave por arquivo derivada da chave da conta. A chave da conta é protegida pela sua senha e por um código de recuperação.</p></div>
 <div class="card"><h3>Verificação em duas etapas</h3><p>Ative o 2FA com qualquer app autenticador (Google Authenticator, Aegis, Authy). O código não pode ser reutilizado.</p></div>
 <div class="card"><h3>Transparência</h3><p>Você vê os aparelhos conectados e pode desconectá-los. Acessos administrativos e mudanças na sua conta geram avisos dentro do app.</p></div>
 <div class="card"><h3>Links sob controle</h3><p>Validade, senha com no mínimo 8 caracteres e limite de tentativas. Revogar apaga o acesso na hora.</p></div>
 <div class="card"><h3>Recuperação por e-mail</h3><p>Esqueceu a senha? Um código enviado ao seu e-mail cadastrado permite redefinir, e o código de recuperação reabre seus arquivos cifrados.</p></div>
-<div class="card"><h3>Sem terceiros</h3><p>Nada de contas em nuvens de terceiros: os dados ficam no seu hardware, e o acesso externo usa só uma conexão de saída (nenhuma porta aberta).</p></div>
+<div class="card"><h3>Sem terceiros</h3><p>Nada de nuvens de terceiros: os arquivos ficam no servidor do ATHENA, protegidos por criptografia, e não são usados para anúncios nem análise.</p></div>
 </div></div></section>
 
 <section id="admin"><div class="wrap split rev">
 <div class="shot wide"><img src="assets/console-dash.webp" alt="Console de administração: painel" loading="lazy"></div>
-<div><span class="eyebrow">Para administradores</span><h2>Console e app de administração</h2>
-<p class="sub">Quem cuida do servidor tem um console web (na rede local) e as mesmas ferramentas dentro do app, para administrar de qualquer lugar.</p>
+<div><span class="eyebrow">Para administradores</span><h2>Administração completa</h2>
+<p class="sub">Quem administra o ATHENA tem um console web (na rede local) e as mesmas ferramentas dentro do app, para cuidar de tudo de qualquer lugar.</p>
 <ul class="list">
 <li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Painel</b> com espaço do servidor, conteúdo por tipo e uso por usuário.</span></li>
 <li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Usuários, perfis e cotas</b> (super admin, admin e usuário), senha provisória e 2FA.</span></li>
 <li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Relatório</b> de crescimento e previsão de quando o disco enche.</span></li>
-<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Discos, saúde e auditoria</b>: adicione discos, acompanhe filas, backup e erros, e veja quem fez o quê.</span></li></ul></div>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Discos, saúde e auditoria</b>: acompanhe espaço, filas, backup e erros, e veja quem fez o quê.</span></li></ul></div>
 </div></section>
 
 <section id="novidades" class="sec"><div class="wrap">
@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);fon
 </div></section>
 
 <section class="final"><div class="wrap"><div class="card">
-<h2>Leve sua nuvem para o bolso</h2><p class="sub" style="margin:0 auto">Baixe o app, entre com a conta criada pelo administrador do seu servidor e deixe o backup por conta do ATHENA.</p>
+<h2>Leve sua nuvem para o bolso</h2><p class="sub" style="margin:0 auto">Baixe o app, entre com a conta criada pelo administrador e deixe o backup por conta do ATHENA.</p>
 <div class="cta"><a class="btn p" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest/download/athena.apk"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar o APK</a><a class="btn s" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest">Ver versão mais recente</a></div>
 <p class="meta">Ao instalar, o Android pede para permitir a instalação de apps desta fonte. O app é assinado e se atualiza sozinho depois.</p>
 </div></div></section>
