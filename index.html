@@ -4,80 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ATHENA · Sua nuvem de fotos e vídeos em servidor criptografado</title>
-<meta name="description" content="ATHENA: a sua nuvem de fotos, vídeos e arquivos em um servidor criptografado. Backup automático do celular, álbuns e links compartilhados. App Android.">
+<meta name="description" content="ATHENA: a sua nuvem de fotos, vídeos e arquivos em um servidor criptografado. Backup automático do celular e do computador, álbuns e links compartilhados. Android, Windows e Linux.">
 <meta name="theme-color" content="#05030f">
 <meta property="og:title" content="ATHENA · Sua nuvem de fotos e vídeos">
 <meta property="og:description" content="Backup automático, criptografia por conta, álbuns e links compartilhados.">
 <meta property="og:image" content="https://marcioschuenk.github.io/athena-releases/assets/inicio.webp">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#05030f;--bg2:#0b0720;--surface:rgba(24,17,58,.62);--line:rgba(167,139,250,.18);--tx:#efecff;--tx2:#b9b3e0;--mut:#8f89bd;--v:#8b5cf6;--b:#38bdf8;--p:#f0abfc;--ok:#34d399;
- --grad:linear-gradient(135deg,#8b5cf6,#38bdf8);--d:'Space Grotesk',system-ui,sans-serif;--s:'Inter',system-ui,sans-serif;color-scheme:dark}
-@media (prefers-color-scheme:light){:root{--bg:#f4f2ff;--bg2:#ebe8ff;--surface:rgba(255,255,255,.85);--line:rgba(91,63,208,.16);--tx:#1b1740;--tx2:#3d3868;--mut:#6b6699;--v:#7c3aed;--b:#0ea5e9;color-scheme:light}}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font:1rem/1.65 var(--s);background:var(--bg);color:var(--tx);overflow-x:hidden;-webkit-font-smoothing:antialiased;
- background-image:radial-gradient(1100px 700px at 12% -8%,rgba(124,58,237,.34),transparent 60%),radial-gradient(900px 600px at 105% 10%,rgba(14,116,244,.24),transparent 60%),radial-gradient(900px 700px at 40% 105%,rgba(217,70,239,.14),transparent 60%);background-attachment:fixed}
-@media (prefers-color-scheme:light){body{background-image:radial-gradient(1100px 700px at 12% -8%,rgba(167,139,250,.4),transparent 60%),radial-gradient(900px 600px at 105% 10%,rgba(56,189,248,.26),transparent 60%)}}
-a{color:var(--b)}img{max-width:100%;display:block}svg.i{width:1.3em;height:1.3em;fill:currentColor;flex:none}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-nav{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;font:700 1.15rem var(--d);letter-spacing:.24em;color:var(--tx);text-decoration:none}.brand img{width:34px;height:34px;border-radius:10px}
-nav ul{display:flex;gap:26px;list-style:none;padding:0}nav ul a{color:var(--tx2);text-decoration:none;font-size:.93rem;font-weight:500}nav ul a:hover{color:var(--tx)}
-.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:14px;font:600 .98rem var(--s);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s}
-.btn.p{background:var(--grad);color:#fff;box-shadow:0 14px 34px -14px rgba(139,92,246,.95)}.btn.p:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn.s{background:var(--surface);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}.btn.s:hover{background:rgba(139,92,246,.16)}.btn.sm{height:40px;padding:0 18px;font-size:.9rem;border-radius:12px}
-.hero{padding:150px 0 70px;text-align:center;position:relative}
-.hero .logo{width:92px;height:92px;border-radius:26px;margin:0 auto 26px;box-shadow:0 0 0 1px var(--line),0 0 70px rgba(139,92,246,.55)}
-.tag{display:inline-block;font:600 .78rem var(--s);letter-spacing:.14em;text-transform:uppercase;color:var(--b);padding:6px 14px;border:1px solid var(--line);border-radius:30px;background:var(--surface);margin-bottom:22px}
-h1{font:700 clamp(2.4rem,6vw,4.2rem)/1.08 var(--d);letter-spacing:-.025em;max-width:16ch;margin:0 auto}
-h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:60ch;margin:22px auto 0;color:var(--tx2);font-size:1.15rem}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.meta{margin-top:18px;color:var(--mut);font-size:.88rem}
-.phones{display:flex;gap:22px;justify-content:center;margin:64px auto 0;perspective:1400px}
-.phone{width:min(240px,26vw);border-radius:30px;padding:7px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.04));box-shadow:0 40px 80px -30px #000,0 0 0 1px var(--line)}
-.phone img{border-radius:24px;width:100%}.phone:nth-child(1){transform:translateY(34px) rotate(-3deg)}.phone:nth-child(3){transform:translateY(34px) rotate(3deg)}.phone:nth-child(2){transform:scale(1.07);z-index:2}
-section{padding:90px 0}.eyebrow{font:600 .8rem var(--s);letter-spacing:.16em;text-transform:uppercase;color:var(--b)}
-h2{font:700 clamp(1.8rem,4vw,2.7rem)/1.15 var(--d);letter-spacing:-.02em;margin:10px 0 14px}.sub{color:var(--tx2);max-width:62ch;font-size:1.06rem}
-.grid{display:grid;gap:18px;margin-top:44px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;backdrop-filter:blur(14px);transition:border-color .2s,transform .2s}.card:hover{border-color:rgba(139,92,246,.5);transform:translateY(-3px)}
-.ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--grad);color:#fff;margin-bottom:18px;box-shadow:0 12px 26px -12px rgba(139,92,246,.9)}.ico svg{width:26px;height:26px}
-.card h3{font:600 1.15rem var(--d);margin-bottom:8px}.card p{color:var(--tx2);font-size:.97rem}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.split.rev .shot{order:-1}
-.shot{display:flex;justify-content:center}.shot .phone{width:min(290px,70vw);transform:none}
-.shot.wide img{border-radius:18px;box-shadow:0 40px 80px -30px #000,0 0 0 1px var(--line)}
-.list{list-style:none;padding:0;margin-top:22px;display:grid;gap:14px}.list li{display:flex;gap:14px;color:var(--tx2)}.list li b{color:var(--tx)}.list svg{color:var(--ok);margin-top:3px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;position:relative}.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--grad);color:#fff;font:700 1rem var(--d);margin-bottom:16px}
-.step h3{font:600 1.05rem var(--d);margin-bottom:6px}.step p{color:var(--tx2);font-size:.93rem}
-.diagram{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:44px}
-.node{padding:16px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-align:center;min-width:150px}.node b{display:block;font:600 1rem var(--d)}.node span{font-size:.82rem;color:var(--mut)}.arrow{color:var(--v);font-size:1.6rem}
-.sec{background:linear-gradient(180deg,transparent,rgba(139,92,246,.07),transparent)}
-.notes{margin-top:36px;display:grid;gap:14px}.rel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 22px}.rel h4{font:600 1rem var(--d);display:flex;justify-content:space-between;gap:12px}.rel h4 span{color:var(--mut);font:400 .85rem var(--s)}.rel p{color:var(--tx2);font-size:.93rem;margin-top:6px;white-space:pre-line}
-.final{text-align:center}.final .card{padding:56px 28px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(56,189,248,.14)),var(--surface)}
-footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}footer a{color:var(--tx2);text-decoration:none;margin-left:18px}
-@media (max-width:900px){nav ul{display:none}.g3{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:30px}.split.rev .shot{order:0}.phone:nth-child(1),.phone:nth-child(3){display:none}.phone{width:min(260px,70vw)}.phones{margin-top:50px}}
-@media (max-width:560px){.g3,.g2,.steps{grid-template-columns:1fr}section{padding:64px 0}.hero{padding-top:120px}.arrow{transform:rotate(90deg)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <nav><div class="wrap"><a class="brand" href="#"><img src="assets/logo.svg" alt="">ATHENA</a>
-<ul><li><a href="#recursos">Recursos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#novidades">Novidades</a></li></ul>
-<a class="btn p sm" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest/download/athena.apk">Baixar app</a></div></nav>
+<ul><li><a href="#recursos">Recursos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#novidades">Novidades</a></li><li><a href="#baixar">Baixar</a></li><li><a href="tutoriais.html">Tutoriais</a></li></ul>
+<a class="btn p sm" href="#baixar">Baixar</a></div></nav>
 
 <header class="hero"><div class="wrap">
 <img class="logo" src="assets/logo.svg" alt="Logo do ATHENA">
-<span class="tag">Sua nuvem · app Android</span>
+<span class="tag">Sua nuvem · Android, Windows e Linux</span>
 <h1>Suas fotos e vídeos, <em>em um servidor criptografado</em>.</h1>
-<p class="lead">Contrate o espaço que precisar e tenha a sua própria nuvem: o ATHENA guarda automaticamente o que você grava e fotografa, organiza em álbuns, deixa compartilhar por link e protege tudo com criptografia. Sem anúncios e sem terceiros.</p>
-<div class="cta"><a class="btn p" id="dl" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest/download/athena.apk"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar o app para Android</a>
-<a class="btn s" href="#como-funciona">Como funciona</a></div>
-<p class="meta" id="ver">Android 10 ou superior · atualização automática</p>
+<p class="lead">Contrate o espaço que precisar e tenha a sua própria nuvem: o ATHENA guarda automaticamente o que você grava e fotografa no celular e as pastas que escolher no computador, organiza em álbuns, deixa compartilhar por link e protege tudo com criptografia. Sem anúncios e sem terceiros.</p>
+<div class="cta"><a class="btn p" href="#baixar"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar o ATHENA</a><a class="btn s" href="tutoriais.html">Ver tutoriais passo a passo</a></div>
+<p class="meta">Android 10+ · Windows 10 e 11 · Linux (Ubuntu, Mint, Debian) · atualização automática</p>
 <div class="phones"><div class="phone"><img src="assets/fotos.webp" alt="Tela Fotos com linha do tempo" loading="lazy"></div><div class="phone"><img src="assets/inicio.webp" alt="Tela inicial com backup em dia"></div><div class="phone"><img src="assets/ferramentas.webp" alt="Ferramentas: liberar espaço, limpeza, álbuns e links" loading="lazy"></div></div>
 </div></header>
+
+<section id="baixar"><div class="wrap"><span class="eyebrow">Baixar</span><h2>Um app para cada aparelho</h2><p class="sub">A mesma conta funciona no celular e no computador. Use o celular para o backup do que você fotografa e o computador para guardar pastas inteiras.</p><div class="grid g3"><div class="card dl"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 0 0 1 18h22a10.81 10.81 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></div><h3>Android</h3><p>Celulares com Android 10 ou superior. Backup automático da câmera e das pastas escolhidas.</p><p class="meta" id="v-and"></p><a class="btn p" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest/download/athena.apk"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar para Android</a><a class="tut" href="tutoriais.html#android">Como instalar, passo a passo →</a></div><div class="card dl"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.6 10.2 4.6v6.9H3zM11.1 4.5 21 3v8.5h-9.9zM3 12.4h7.2v6.9L3 18.4zM11.1 12.4H21V21l-9.9-1.4z"/></svg></div><h3>Windows</h3><p>Windows 10 ou 11 (64 bits). Instala sem pedir administrador e roda perto do relógio.</p><p class="meta" id="v-win"></p><a class="btn p" href="https://github.com/MarcioSchuenk/athena-releases/releases/download/desktop/ATHENA-Setup.exe"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar para Windows</a><a class="tut" href="tutoriais.html#windows">Como instalar, passo a passo →</a></div><div class="card dl"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM6 8l3 3-3 3 1 1 4-4-4-4zm6 6h6v1.5h-6z"/></svg></div><h3>Linux</h3><p>Ubuntu 22.04+, Linux Mint 21+, Pop!_OS e Debian 12+ (64 bits). Pacote .deb.</p><p class="meta" id="v-lin"></p><a class="btn p" href="https://github.com/MarcioSchuenk/athena-releases/releases/download/desktop/athena-desktop_amd64.deb"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar para Linux</a><a class="tut" href="tutoriais.html#linux">Como instalar, passo a passo →</a></div></div></div></section>
+
 
 <section id="recursos"><div class="wrap">
 <span class="eyebrow">Recursos</span><h2>Tudo que uma nuvem de fotos precisa</h2>
@@ -106,16 +58,18 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);fon
 <div class="shot"><div class="phone"><img src="assets/ajustes.webp" alt="Tela de ajustes do app" loading="lazy"></div></div>
 </div></section>
 
+<section><div class="wrap split rev"><div><span class="eyebrow">No computador</span><h2>Feito para tela grande</h2><p class="sub">No Windows e no Linux, o ATHENA vigia as pastas que você escolher e envia sozinho tudo o que entrar nelas, mesmo com a janela fechada.</p><ul class="list"><li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Arraste e solte</b> arquivos ou pastas na janela para enviar na hora.</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Galeria ampla</b> com linha do tempo, busca, seleção com Ctrl e Shift e menu do botão direito.</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Visualizador</b> em tela cheia com as setas do teclado, zoom e vídeos.</span></li><li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Inicia com o computador</b> e fica discreto perto do relógio.</span></li></ul></div><div class="shot wide"><img src="assets/pc-inicio.webp" alt="ATHENA no computador: tela inicial com o backup em dia" loading="lazy"></div></div></section>
+
 <section id="como-funciona"><div class="wrap">
-<span class="eyebrow">Como funciona</span><h2>Do celular à nuvem, em quatro passos</h2>
-<p class="sub">Você contrata o espaço, o administrador cria a sua conta e o <b>app Android</b> cuida do resto, enviando tudo para a sua nuvem.</p>
+<span class="eyebrow">Como funciona</span><h2>Do seu aparelho à nuvem, em quatro passos</h2>
+<p class="sub">Você contrata o espaço, o administrador cria a sua conta e o <b>app do ATHENA</b> (celular ou computador) cuida do resto, enviando tudo para a sua nuvem.</p>
 <div class="steps">
 <div class="step"><h3>Entre em contato</h3><p>Fale com o administrador e contrate quantos GB você precisa para a sua nuvem.</p></div>
 <div class="step"><h3>Receba sua conta</h3><p>O administrador cria o seu usuário com o espaço contratado. Não existe cadastro pelo app: as contas são sempre criadas por ele.</p></div>
-<div class="step"><h3>Instale o app e entre</h3><p>Baixe o APK, entre com o usuário recebido e defina a sua própria senha. Depois escolha as pastas que quer proteger.</p></div>
+<div class="step"><h3>Instale o app e entre</h3><p>Baixe o app do celular ou do computador, entre com o usuário recebido e defina a sua própria senha. Depois escolha as pastas que quer proteger.</p></div>
 <div class="step"><h3>Pronto: backup contínuo</h3><p>Cada arquivo é identificado pelo SHA-256: o app envia só o que falta e o servidor confere a integridade, sem duplicar.</p></div>
 </div>
-<div class="diagram"><div class="node"><b>Seu celular</b><span>app ATHENA</span></div><span class="arrow">→</span><div class="node"><b>Conexão segura</b><span>HTTPS · túnel</span></div><span class="arrow">→</span><div class="node"><b>Servidor criptografado</b><span>a sua nuvem</span></div></div>
+<div class="diagram"><div class="node"><b>Celular e computador</b><span>app ATHENA</span></div><span class="arrow">→</span><div class="node"><b>Conexão segura</b><span>HTTPS · túnel</span></div><span class="arrow">→</span><div class="node"><b>Servidor criptografado</b><span>a sua nuvem</span></div></div>
 </div></section>
 
 <section id="seguranca" class="sec"><div class="wrap">
@@ -147,12 +101,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);fon
 </div></section>
 
 <section class="final"><div class="wrap"><div class="card">
-<h2>Leve sua nuvem para o bolso</h2><p class="sub" style="margin:0 auto">Contrate o seu espaço, receba a conta criada pelo administrador e deixe o backup por conta do ATHENA.</p>
-<div class="cta"><a class="btn p" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest/download/athena.apk"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar o APK</a><a class="btn s" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest">Ver versão mais recente</a></div>
-<p class="meta">Para contratar ou pedir mais espaço, fale com o administrador. Ao instalar, o Android pede para permitir apps desta fonte; o app é assinado e se atualiza sozinho.</p>
+<h2>Sua nuvem no bolso e no computador</h2><p class="sub" style="margin:0 auto">Contrate o seu espaço, receba a conta criada pelo administrador e deixe o backup por conta do ATHENA.</p>
+<div class="cta"><a class="btn p" href="#baixar"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar o ATHENA</a><a class="btn s" href="tutoriais.html">Tutoriais</a></div>
+<p class="meta">Para contratar ou pedir mais espaço, fale com o administrador. Os tutoriais mostram cada passo da instalação, inclusive os avisos de segurança do Android e do Windows.</p>
 </div></div></section>
 
-<footer><div class="wrap"><span>© ATHENA · projeto pessoal de Marcio Schuenk</span><span><a href="https://github.com/MarcioSchuenk/athena-releases/releases">Versões</a><a href="https://github.com/MarcioSchuenk/athena-releases">GitHub</a></span></div></footer>
+<footer><div class="wrap"><span>© ATHENA · projeto pessoal de Marcio Schuenk</span><span><a href="tutoriais.html">Tutoriais</a><a href="https://github.com/MarcioSchuenk/athena-releases/releases">Versões</a><a href="https://github.com/MarcioSchuenk/athena-releases">GitHub</a></span></div></footer>
 
 <script>
 // Versão mais recente e histórico a partir das releases públicas (se a API não responder, os links acima continuam valendo).
@@ -160,8 +114,13 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 fetch('https://api.github.com/repos/MarcioSchuenk/athena-releases/releases?per_page=30').then((r) => r.json()).then((l) => {
   const rel = l.filter((x) => /^v?\d+\.\d+\.\d+/.test(x.tag_name) && !x.prerelease && !x.draft);
   if (!rel.length) return;
+  const mb = (a) => (a ? ' · ' + (a.size / 1048576).toFixed(0) + ' MB' : '');
   const apk = rel[0].assets.find((a) => a.name === 'athena.apk');
-  document.getElementById('ver').textContent = `Versão ${rel[0].tag_name.replace(/^v/, '')}${apk ? ' · ' + (apk.size / 1048576).toFixed(0) + ' MB' : ''} · Android 10 ou superior · atualização automática`;
+  document.getElementById('v-and').textContent = `Versão ${rel[0].tag_name.replace(/^v/, '')}${mb(apk)}`;
+  const pc = l.find((x) => x.tag_name === 'desktop');
+  if (pc) { const v = (pc.name.match(/\d+\.\d+\.\d+/) || [''])[0];
+    document.getElementById('v-win').textContent = `Versão ${v}${mb(pc.assets.find((a) => a.name === 'ATHENA-Setup.exe'))}`;
+    document.getElementById('v-lin').textContent = `Versão ${v}${mb(pc.assets.find((a) => a.name === 'athena-desktop_amd64.deb'))}`; }
   document.getElementById('notes').innerHTML = rel.slice(0, 12).map((x) => `<div class="rel"><h4>Versão ${esc(x.tag_name.replace(/^v/, ''))}<span>${new Date(x.published_at).toLocaleDateString('pt-BR')}</span></h4>${x.body ? `<p>${esc(x.body.replace(/\n*Página oficial:.*$/is, '').trim())}</p>` : ''}</div>`).join('');
 }).catch(() => { document.getElementById('notes').innerHTML = '<div class="rel"><p>Veja o histórico completo na página de versões do GitHub.</p></div>'; });
 </script>

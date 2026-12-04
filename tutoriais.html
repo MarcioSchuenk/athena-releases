@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutoriais · ATHENA</title>
+<meta name="description" content="Como instalar e usar o ATHENA no Android, no Windows e no Linux, passo a passo.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.thead{padding:130px 0 26px;text-align:center}.thead h1{max-width:none}.thead .lead{margin-top:16px}
+.tabs{position:sticky;top:64px;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.tabs a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;height:42px;padding:0 18px;border-radius:12px;color:var(--tx2);text-decoration:none;font-weight:600;font-size:.95rem;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.tabs a:hover{color:var(--tx)}.tabs a.on{background:var(--grad);color:#fff;box-shadow:0 10px 24px -12px rgba(139,92,246,.9)}.tabs svg{width:20px;height:20px;fill:currentColor}
+.tut{display:none;padding:44px 0 80px}.tut.on{display:block}.nojs .tut{display:block}
+.tut h2{margin-top:0}.tut h3.part{font:700 1.35rem var(--d);margin:46px 0 6px;display:flex;align-items:center;gap:12px}
+.tut h3.part span{font:600 .75rem var(--s);letter-spacing:.12em;text-transform:uppercase;color:var(--b);padding:4px 10px;border-radius:20px;border:1px solid var(--line)}
+.req{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.req span{padding:8px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;color:var(--tx2)}.req b{color:var(--tx)}
+ol.how{counter-reset:p;list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+ol.how>li{counter-increment:p;position:relative;padding:20px 22px 20px 76px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
+ol.how>li::before{content:counter(p);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font:700 1.05rem var(--d)}
+ol.how>li b.t{display:block;font:600 1.08rem var(--d);margin-bottom:4px}ol.how>li p,ol.how>li li{color:var(--tx2)}ol.how>li p+p{margin-top:8px}
+ol.how ul{margin:8px 0 0;padding-left:20px}
+.kbd,kbd{display:inline-block;padding:1px 8px;border-radius:7px;font:600 .85rem/1.6 ui-monospace,Consolas,monospace;background:rgba(139,92,246,.14);box-shadow:inset 0 0 0 1px var(--line);color:var(--tx)}
+code.cmd{display:block;margin-top:10px;padding:12px 16px;border-radius:12px;background:rgba(5,3,20,.6);border:1px solid var(--line);font:500 .92rem ui-monospace,Consolas,monospace;color:#e9e4ff;overflow-x:auto;white-space:pre}
+.note{display:flex;gap:12px;margin-top:12px;padding:13px 16px;border-radius:14px;font-size:.93rem;line-height:1.55}.note svg{width:22px;height:22px;flex:none;fill:currentColor;margin-top:1px}
+.note.tip{background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.3);color:var(--b)}.note.warn{background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.35);color:#fbbf24}
+.note div{color:var(--tx)}
+.pic{margin-top:14px;max-width:760px}.pic img{border-radius:14px;box-shadow:0 26px 60px -30px #000,0 0 0 1px var(--line)}.pic.phone{width:230px;padding:6px;border-radius:26px}.pic.phone img{border-radius:20px}
+.pic figcaption{font-size:.84rem;color:var(--mut);margin-top:8px}
+.pics{display:flex;gap:18px;flex-wrap:wrap}
+.faq{display:grid;gap:12px;margin-top:24px}.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::after{content:"+";color:var(--v);font-size:1.3rem;line-height:1}.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--tx2);margin-top:10px}
+table.keys{border-collapse:collapse;margin-top:16px;width:100%;max-width:640px}table.keys td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--tx2)}table.keys td:first-child{white-space:nowrap;width:1%}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.toc a{font-size:.88rem;padding:6px 12px;border-radius:20px;border:1px solid var(--line);text-decoration:none;color:var(--tx2)}.toc a:hover{color:var(--tx)}
+@media (max-width:560px){ol.how>li{padding:64px 18px 18px}ol.how>li::before{top:16px;left:18px}.thead{padding-top:110px}}
+</style>
+</head>
+<body class="nojs">
+<nav><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">ATHENA</a>
+<ul><li><a href="index.html#recursos">Recursos</a></li><li><a href="index.html#como-funciona">Como funciona</a></li><li><a href="index.html#seguranca">Segurança</a></li><li><a href="tutoriais.html">Tutoriais</a></li></ul>
+<a class="btn p sm" href="index.html#baixar">Baixar</a></div></nav>
+
+<header class="thead"><div class="wrap">
+<span class="tag">Tutoriais</span>
+<h1>Passo a passo, <em>sem complicação</em></h1>
+<p class="lead">Escolha o seu aparelho e siga os passos na ordem. Não precisa entender de tecnologia: cada tela que vai aparecer está explicada.</p>
+</div></header>
+
+<div class="tabs"><div class="wrap">
+<a href="#android" data-t="android"><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 0 0 1 18h22a10.81 10.81 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android</a>
+<a href="#windows" data-t="windows"><svg viewBox="0 0 24 24"><path d="M3 5.6 10.2 4.6v6.9H3zM11.1 4.5 21 3v8.5h-9.9zM3 12.4h7.2v6.9L3 18.4zM11.1 12.4H21V21l-9.9-1.4z"/></svg>Windows</a>
+<a href="#linux" data-t="linux"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM6 8l3 3-3 3 1 1 4-4-4-4zm6 6h6v1.5h-6z"/></svg>Linux</a>
+<a href="#usar" data-t="usar"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71z"/></svg>Usar no computador</a>
+<a href="#duvidas" data-t="duvidas"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>Dúvidas</a>
+</div></div>
+
+<!-- ======================= ANDROID ======================= -->
+<section class="tut" id="android"><div class="wrap">
+<h2>ATHENA no celular Android</h2>
+<p class="sub">O app faz o backup automático das fotos e vídeos do celular para a sua nuvem.</p>
+<div class="req"><span><b>Precisa de:</b> Android 10 ou mais novo</span><span><b>Espaço no celular:</b> cerca de 30 MB</span><span><b>Tempo:</b> uns 5 minutos</span></div>
+<div class="note warn"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><b>Antes de começar:</b> você precisa do <b>usuário</b> e da <b>senha provisória</b> que o administrador te enviou. Sem conta não dá para entrar; as contas são criadas só por ele.</div></div>
+
+<h3 class="part"><span>Parte 1</span>Instalar</h3>
+<ol class="how">
+<li><b class="t">Abra este site no celular</b><p>No navegador do celular (Chrome, por exemplo), entre em <b>marcioschuenk.github.io/athena-releases</b> e toque em <b>Baixar → Baixar para Android</b>.</p>
+<p>O celular pode avisar que <i>"este tipo de arquivo pode ser perigoso"</i>. Toque em <b>Baixar mesmo assim</b>: o ATHENA não está na Play Store, por isso aparece esse aviso.</p></li>
+<li><b class="t">Abra o arquivo baixado</b><p>Quando o download terminar, toque em <b>Abrir</b> na mensagem que aparece embaixo. Se ela sumir, abra o app <b>Arquivos</b> (ou <b>Meus arquivos</b>), entre em <b>Downloads</b> e toque em <b>athena.apk</b>.</p></li>
+<li><b class="t">Permita a instalação</b><p>Na primeira vez, o Android mostra <i>"Por segurança, seu telefone não tem permissão para instalar apps desconhecidos desta fonte"</i>:</p>
+<ul><li>Toque em <b>Configurações</b>;</li><li>Ligue a chave <b>Permitir desta fonte</b>;</li><li>Volte (seta ou gesto de voltar) e toque em <b>Instalar</b>.</li></ul>
+<div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><div>Se aparecer o <b>Google Play Protect</b> perguntando sobre o app, toque em <b>Mais detalhes → Instalar mesmo assim</b>. O app é assinado digitalmente e é sempre o mesmo do site oficial.</div></div></li>
+<li><b class="t">Abra o ATHENA</b><p>Ao terminar, toque em <b>Abrir</b>. O ícone da corujinha também aparece junto dos seus outros apps.</p></li>
+</ol>
+
+<h3 class="part"><span>Parte 2</span>Primeiro acesso</h3>
+<ol class="how">
+<li><b class="t">Entre com a sua conta</b><p>Digite o <b>usuário</b> e a <b>senha provisória</b> que você recebeu e toque em <b>Entrar</b>.</p></li>
+<li><b class="t">Crie a sua senha</b><p>O app pede uma senha nova, só sua (mínimo de 8 caracteres). Digite a senha provisória no primeiro campo e a nova senha nos outros dois.</p></li>
+<li><b class="t">Guarde o código de recuperação</b><p>Aparece um código parecido com <b>ABCD-EFGH-…</b>. <b>Anote num papel ou num lugar seguro.</b> Se um dia você esquecer a senha, só esse código devolve as suas fotos, porque elas ficam criptografadas com uma chave só sua.</p></li>
+<li><b class="t">Dê as permissões</b><p>O Android vai perguntar se o ATHENA pode acessar <b>fotos e vídeos</b>: escolha <b>Permitir tudo</b> (se escolher "algumas", só elas vão para a nuvem). Permita também as <b>notificações</b>, para ver o andamento do backup.</p></li>
+<li><b class="t">Escolha o que guardar</b><p>Em <b>Ajustes → Pastas</b>, marque as pastas que quer proteger, por exemplo <b>Câmera</b>, <b>WhatsApp Images</b> e <b>Screenshots</b>. Depois toque em <b>Sincronizar agora</b> na tela Início.</p>
+<div class="pics"><figure class="pic phone"><img src="assets/inicio.webp" alt="Tela Início do app" loading="lazy"><figcaption>Início: andamento do backup e seu espaço.</figcaption></figure>
+<figure class="pic phone"><img src="assets/ajustes.webp" alt="Tela Ajustes do app" loading="lazy"><figcaption>Ajustes: pastas, segurança e aparência.</figcaption></figure></div></li>
+</ol>
+
+<h3 class="part"><span>Parte 3</span>No dia a dia</h3>
+<ol class="how">
+<li><b class="t">O backup é automático</b><p>Fotos e vídeos novos vão para a nuvem sozinhos, em segundo plano. Com a bateria abaixo de 20% (fora da tomada) o envio pausa e volta depois.</p></li>
+<li><b class="t">Veja suas fotos na nuvem</b><p>Na aba <b>Fotos</b> ficam todas as suas fotos, separadas por mês. Toque numa para abrir, deslize para ver a próxima e toque duas vezes para favoritar.</p></li>
+<li><b class="t">Libere espaço no celular</b><p>Em <b>Ferramentas → Liberar espaço</b> o app apaga do celular só o que <b>já está confirmado na nuvem</b>. O Android pede a sua confirmação antes.</p></li>
+<li><b class="t">Atualizações</b><p>Quando sai uma versão nova, o app avisa e já deixa tudo pronto: toque em <b>Atualizar</b> na tela que o Android mostrar.</p></li>
+</ol>
+</div></section>
+
+<!-- ======================= WINDOWS ======================= -->
+<section class="tut" id="windows"><div class="wrap">
+<h2>ATHENA no Windows</h2>
+<p class="sub">No computador, o ATHENA guarda pastas inteiras (Imagens, Vídeos, Documentos…) e mostra sua nuvem numa janela grande.</p>
+<div class="req"><span><b>Precisa de:</b> Windows 10 ou 11, 64 bits</span><span><b>Espaço:</b> cerca de 300 MB</span><span><b>Senha de administrador:</b> não precisa</span></div>
+
+<h3 class="part"><span>Parte 1</span>Instalar</h3>
+<ol class="how">
+<li><b class="t">Baixe o instalador</b><p>Neste site, clique em <b>Baixar → Baixar para Windows</b>. O arquivo se chama <b>ATHENA-Setup.exe</b> (cerca de 110 MB).</p>
+<p>O navegador pode mostrar <i>"ATHENA-Setup.exe não é baixado com frequência"</i>. Clique nos <b>três pontinhos (…)</b> ao lado da mensagem → <b>Manter</b> → <b>Mostrar mais</b> → <b>Manter mesmo assim</b>.</p></li>
+<li><b class="t">Abra o arquivo</b><p>Clique no arquivo na lista de downloads do navegador, ou abra a pasta <b>Downloads</b> e dê dois cliques em <b>ATHENA-Setup</b>.</p></li>
+<li><b class="t">Se aparecer a tela azul "O Windows protegeu o computador"</b><p>Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p>
+<div class="note tip"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg><div>Esse aviso aparece em programas que ainda não pagaram um certificado da Microsoft. Ele é seguro se você baixou <b>deste site oficial</b>.</div></div></li>
+<li><b class="t">Siga o instalador</b><p>Clique em <b>Instalar</b>, espere a barra encher e, na última tela, deixe marcado <b>Abrir o ATHENA agora</b> e clique em <b>Concluir</b>.</p>
+<div class="pics"><figure class="pic" style="max-width:340px"><img src="assets/win-instalar-1.webp" alt="Primeira tela do instalador do ATHENA" loading="lazy"><figcaption>1. Clique em <b>Instalar</b>.</figcaption></figure><figure class="pic" style="max-width:340px"><img src="assets/win-instalar-2.webp" alt="Instalador copiando os arquivos" loading="lazy"><figcaption>2. Espere a barra encher (menos de um minuto).</figcaption></figure><figure class="pic" style="max-width:340px"><img src="assets/win-instalar-3.webp" alt="Última tela do instalador" loading="lazy"><figcaption>3. Clique em <b>Concluir</b>.</figcaption></figure></div></li>
+</ol>
+
+<h3 class="part"><span>Parte 2</span>Primeiro acesso</h3>
+<ol class="how">
+<li><b class="t">Entre com a sua conta</b><p>Digite <b>usuário</b> e <b>senha</b> e clique em <b>Entrar</b>. Se for a primeira vez, crie a sua senha e <b>guarde o código de recuperação</b> (igual ao celular).</p><div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><div>Na primeira vez, o ATHENA pode levar alguns segundos para abrir enquanto o antivírus do Windows confere o programa. É normal.</div></div></li>
+<li><b class="t">Escolha as pastas do backup</b><p>Na tela <b>Início</b>, clique nas sugestões (<b>Imagens</b>, <b>Vídeos</b>, <b>Documentos</b>…) ou em <b>Adicionar pasta</b> para escolher outra. Embaixo, em <b>O que enviar</b>, marque os tipos de arquivo.</p>
+<figure class="pic"><img src="assets/pc-inicio.webp" alt="Tela Início do ATHENA no computador" loading="lazy"><figcaption>Início: estado do backup, pastas escolhidas e o que já está na nuvem.</figcaption></figure></li>
+<li><b class="t">Pronto, pode fechar a janela</b><p>Ao fechar, o ATHENA continua trabalhando <b>perto do relógio</b>, na barra de tarefas. Se não estiver vendo o ícone, clique na <b>setinha ^</b> ao lado do relógio. Clique na corujinha para abrir de novo; clique com o botão direito para pausar ou sair.</p><figure class="pic" style="max-width:380px"><img src="assets/win-bandeja.webp" alt="Ícone do ATHENA na área de notificação do Windows" loading="lazy"><figcaption>O ícone da corujinha, aberto pela setinha ^ perto do relógio.</figcaption></figure></li>
+<li><b class="t">Ele abre sozinho ao ligar o computador</b><p>Vem ligado de fábrica e fica discreto. Para mudar: <b>Ajustes → Backup → Iniciar com o computador</b>.</p></li>
+</ol>
+
+<h3 class="part"><span>Parte 3</span>Atualizar e desinstalar</h3>
+<ol class="how">
+<li><b class="t">Atualização</b><p>Quando sai uma versão nova, o ATHENA mostra a tela <b>Nova versão disponível</b>. Clique em <b>Atualizar agora</b>: ele baixa, confere a assinatura digital, instala e abre de novo sozinho.</p></li>
+<li><b class="t">Desinstalar</b><p>Abra <b>Configurações → Aplicativos → Aplicativos instalados</b>, procure <b>ATHENA</b>, clique nos <b>três pontinhos</b> e em <b>Desinstalar</b>. Os arquivos do seu computador e da nuvem não são apagados.</p></li>
+</ol>
+</div></section>
+
+<!-- ======================= LINUX ======================= -->
+<section class="tut" id="linux"><div class="wrap">
+<h2>ATHENA no Linux</h2>
+<p class="sub">Pacote <b>.deb</b> para as distribuições mais usadas. Funciona igual ao do Windows.</p>
+<div class="req"><span><b>Funciona em:</b> Ubuntu 22.04+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+, Zorin OS</span><span><b>Arquitetura:</b> 64 bits (amd64)</span></div>
+
+<h3 class="part"><span>Parte 1</span>Instalar (jeito fácil)</h3>
+<ol class="how">
+<li><b class="t">Baixe o pacote</b><p>Clique em <b>Baixar → Baixar para Linux</b>. O arquivo <b>athena-desktop_amd64.deb</b> (cerca de 100 MB) vai para a pasta <b>Downloads</b>.</p></li>
+<li><b class="t">Dê dois cliques no arquivo</b><p>Abra a pasta <b>Downloads</b> e dê dois cliques em <b>athena-desktop_amd64.deb</b>. Vai abrir o instalador de programas do seu sistema:</p>
+<ul><li><b>Ubuntu:</b> abre a <b>App Center</b> → clique em <b>Instalar</b>;</li><li><b>Linux Mint:</b> abre o <b>Instalador de pacotes</b> → <b>Instalar pacote</b>;</li><li><b>Pop!_OS:</b> abre a <b>Eddy</b> ou a <b>Pop!_Shop</b> → <b>Instalar</b>.</li></ul>
+<p>Digite a <b>senha do seu computador</b> quando ela for pedida.</p>
+<div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><div>Se os dois cliques abrirem outro programa (como o gerenciador de arquivos compactados), clique com o <b>botão direito</b> no arquivo → <b>Abrir com</b> → escolha o instalador de programas.</div></div></li>
+<li><b class="t">Abra o ATHENA</b><p>Procure <b>ATHENA</b> no menu de aplicativos (tecla <kbd>Super</kbd>, a do logotipo) e clique na corujinha.</p></li>
+</ol>
+
+<h3 class="part"><span>Parte 1B</span>Instalar pelo terminal (opcional)</h3>
+<ol class="how">
+<li><b class="t">Abra o Terminal</b><p>Aperte <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>.</p></li>
+<li><b class="t">Cole os comandos</b><p>Copie a linha abaixo, cole no terminal com <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>, aperte <kbd>Enter</kbd> e digite a sua senha (ela não aparece enquanto você digita, é normal):</p>
+<code class="cmd">cd ~/Downloads &amp;&amp; sudo apt install ./athena-desktop_amd64.deb</code>
+<p>O <b>apt</b> instala junto tudo o que o ATHENA precisa.</p></li>
+</ol>
+
+<h3 class="part"><span>Parte 2</span>Primeiro acesso e uso</h3>
+<ol class="how">
+<li><b class="t">Entre e escolha as pastas</b><p>É igual ao Windows: entre com usuário e senha, guarde o código de recuperação e escolha as pastas em <b>Início</b>. Veja a aba <a href="#usar">Usar no computador</a>.</p></li>
+<li><b class="t">Ícone perto do relógio</b><p>Ao fechar a janela, o ATHENA segue rodando com um ícone na barra superior. No <b>Ubuntu</b> e no <b>Mint</b> ele aparece direto. No <b>Pop!_OS</b> e em outros GNOME, se o ícone não aparecer, instale a extensão <b>AppIndicator</b> (no terminal: <code>sudo apt install gnome-shell-extension-appindicator</code> e reinicie a sessão). Sem o ícone, o backup continua funcionando normalmente.</p></li>
+<li><b class="t">Atualizações</b><p>Quando sair uma versão nova, clique em <b>Atualizar agora</b> e digite a <b>senha do computador</b> na janela do sistema. O ATHENA instala e abre de novo.</p></li>
+<li><b class="t">Desinstalar</b><p>Pela loja de aplicativos (procure ATHENA → Remover) ou no terminal:</p><code class="cmd">sudo apt remove athena-desktop</code></li>
+</ol>
+</div></section>
+
+<!-- ======================= USAR NO COMPUTADOR ======================= -->
+<section class="tut" id="usar"><div class="wrap">
+<h2>Usando o ATHENA no computador</h2>
+<p class="sub">Vale para Windows e Linux. O menu da esquerda tem tudo: Início, Fotos, Álbuns, Links, Limpeza e Ajustes.</p>
+<div class="toc"><a href="#u-inicio">Início e backup</a><a href="#u-fotos">Fotos</a><a href="#u-enviar">Enviar arquivos</a><a href="#u-albuns">Álbuns</a><a href="#u-links">Links</a><a href="#u-limpeza">Limpeza</a><a href="#u-ajustes">Ajustes e segurança</a><a href="#u-teclas">Atalhos</a></div>
+
+<h3 class="part" id="u-inicio"><span>Início</span>Acompanhar o backup</h3>
+<ol class="how">
+<li><b class="t">O círculo mostra o seu espaço</b><p>Quanto da sua cota contratada já foi usada. O cartão ao lado diz se está tudo <b>Em dia</b>, o que está sendo enviado agora, a velocidade e a fila.</p></li>
+<li><b class="t">Sincronizar agora × automático</b><p>O ATHENA percebe arquivos novos nas pastas na hora e confere tudo de tempos em tempos. <b>Sincronizar agora</b> faz uma conferência completa e reenvia o que estiver faltando na nuvem, inclusive o que você apagou lá.</p></li>
+<li><b class="t">Pausar</b><p>Use <b>Pausar backup</b> se precisar da internet livre por um tempo (uma reunião, um jogo). Lembre de retomar depois.</p></li>
+</ol>
+
+<h3 class="part" id="u-fotos"><span>Fotos</span>Ver, buscar e organizar</h3>
+<ol class="how">
+<li><b class="t">Linha do tempo</b><p>Tudo aparece por mês, do mais novo para o mais antigo. Use as abas <b>Tudo, Fotos, Vídeos, Músicas e Documentos</b>, o botão <b>Favoritos</b> e a <b>busca pelo nome</b>. O controle deslizante no canto aumenta ou diminui as miniaturas.</p>
+<figure class="pic"><img src="assets/pc-fotos.webp" alt="Galeria de fotos do ATHENA no computador" loading="lazy"><figcaption>Fotos: linha do tempo com seleção e menu do botão direito.</figcaption></figure></li>
+<li><b class="t">Abrir uma foto</b><p>Clique na miniatura. Use as <b>setas ← →</b> para passar, clique na foto para dar <b>zoom</b>, <kbd>F</kbd> para favoritar e <kbd>Esc</kbd> para fechar. Vídeos tocam ali mesmo.</p></li>
+<li><b class="t">Selecionar várias</b><p>Passe o mouse e clique no <b>círculo</b> no canto da foto, ou segure <kbd>Ctrl</kbd> e clique. Com <kbd>Shift</kbd> você seleciona um intervalo inteiro; <kbd>Ctrl</kbd> + <kbd>A</kbd> seleciona tudo. Aparece uma barra embaixo para <b>baixar, favoritar, pôr em álbum, criar link ou apagar</b>.</p></li>
+<li><b class="t">Botão direito</b><p>Clique com o botão direito em qualquer foto para ver todas as opções de uma vez.</p></li>
+<li><b class="t">Baixar para o computador</b><p>Escolha <b>Baixar</b>: com um arquivo, o ATHENA pergunta onde salvar; com vários, você escolhe a pasta e ele abre a pasta no final.</p></li>
+</ol>
+
+<h3 class="part" id="u-enviar"><span>Enviar</span>Mandar arquivos na hora</h3>
+<ol class="how">
+<li><b class="t">Arraste e solte</b><p>Arraste fotos, vídeos, documentos ou <b>pastas inteiras</b> do seu computador para dentro da janela do ATHENA e solte. Eles vão para a nuvem na hora, mesmo que não estejam numa pasta de backup.</p></li>
+<li><b class="t">Ou use o botão</b><p>Clique em <b>Enviar arquivos</b> (Início) ou <b>Enviar</b> (Fotos) e escolha os arquivos.</p></li>
+<li><b class="t">Nada é enviado duas vezes</b><p>Cada arquivo tem uma "impressão digital" (SHA-256). Se ele já estiver na nuvem, o ATHENA pula. Arquivos grandes vão em partes e continuam de onde pararam se a internet cair.</p></li>
+</ol>
+
+<h3 class="part" id="u-albuns"><span>Álbuns</span>Separar por assunto e compartilhar com outras contas</h3>
+<ol class="how">
+<li><b class="t">Criar</b><p>Em <b>Álbuns → Novo álbum</b>, dê um nome. Depois, em <b>Fotos</b>, selecione as fotos e escolha <b>Adicionar ao álbum</b>.</p></li>
+<li><b class="t">Convidar pessoas</b><p>Dentro do álbum, clique em <b>Participantes</b> e digite o <b>nome de usuário</b> de outra pessoa que tenha conta no ATHENA. Ela passa a ver o álbum e pode acrescentar as próprias fotos.</p></li>
+</ol>
+
+<h3 class="part" id="u-links"><span>Links</span>Mostrar fotos para quem não tem conta</h3>
+<ol class="how">
+<li><b class="t">Criar um link</b><p>Selecione fotos (ou abra um álbum) e escolha <b>Criar link</b>. Defina a <b>validade</b> (1 a 90 dias) e, se quiser, uma <b>senha</b>. O link já é copiado: é só colar no WhatsApp ou e-mail.</p></li>
+<li><b class="t">Acompanhar e cancelar</b><p>Na tela <b>Links</b> você vê quantas visitas cada link teve, copia de novo ou clica em <b>Revogar</b> para cancelar na hora.</p></li>
+</ol>
+
+<h3 class="part" id="u-limpeza"><span>Limpeza</span>Liberar espaço na nuvem</h3>
+<ol class="how">
+<li><b class="t">Fotos parecidas e borradas</b><p>A tela <b>Limpeza</b> junta fotos quase iguais (tiradas em sequência) e marca as cópias, deixando a <b>melhor</b> de cada grupo. Também lista as fotos borradas. Clique para marcar ou desmarcar e depois em <b>Apagar</b>.</p></li>
+</ol>
+
+<h3 class="part" id="u-ajustes"><span>Ajustes</span>Conta, segurança e aparência</h3>
+<ol class="how">
+<li><b class="t">Conta e segurança</b><p>Troque a senha, cadastre um <b>e-mail de recuperação</b> (para redefinir a senha se esquecer), gere um <b>novo código de recuperação</b> e veja os <b>dispositivos conectados</b> (dá para desconectar um celular perdido).</p></li>
+<li><b class="t">Verificação em duas etapas (recomendado)</b><p>Em <b>Verificação em duas etapas</b>, aponte a câmera de um app autenticador (Google Authenticator, Microsoft Authenticator…) para o QR code e digite os 6 números. A partir daí, o login pede também esse código.</p>
+<figure class="pic"><img src="assets/pc-ajustes.webp" alt="Ajustes de backup do ATHENA no computador" loading="lazy"><figcaption>Ajustes → Backup: pastas, frequência, iniciar com o computador e avisos.</figcaption></figure></li>
+<li><b class="t">Aparência</b><p>Tema <b>escuro, claro ou automático</b> e letra <b>Normal, Grande ou Maior</b>.</p></li>
+<li><b class="t">Sobre</b><p>Mostra a versão, as <b>Novidades</b> de cada atualização e o botão <b>Verificar atualização</b>.</p></li>
+</ol>
+
+<h3 class="part" id="u-teclas"><span>Atalhos</span>Teclado</h3>
+<table class="keys">
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Foto anterior / próxima (com a foto aberta)</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Fecha a foto ou limpa a seleção</td></tr>
+<tr><td><kbd>F</kbd></td><td>Favoritar a foto aberta (ou dois cliques na foto)</td></tr>
+<tr><td><kbd>I</kbd></td><td>Mostrar os detalhes da foto aberta</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Apagar da nuvem (sempre pede confirmação)</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>Selecionar tudo em Fotos</td></tr>
+<tr><td><kbd>Ctrl</kbd> / <kbd>Shift</kbd> + clique</td><td>Selecionar várias / um intervalo</td></tr>
+</table>
+</div></section>
+
+<!-- ======================= DÚVIDAS ======================= -->
+<section class="tut" id="duvidas"><div class="wrap">
+<h2>Dúvidas frequentes</h2>
+<div class="faq">
+<details><summary>Como consigo uma conta?</summary><p>Entre em contato com o administrador e contrate o espaço (em GB) de que precisa. Ele cria o seu usuário e te passa uma senha provisória. Não existe cadastro pelo app.</p></details>
+<details><summary>Esqueci a minha senha. E agora?</summary><p>Na tela de entrada, digite o seu usuário e clique em <b>Esqueci minha senha</b>. Se você cadastrou um e-mail de recuperação, chega um código lá. Informe também o <b>código de recuperação</b> para não perder as fotos criptografadas. Sem e-mail cadastrado, peça ao administrador para redefinir a senha.</p></details>
+<details><summary>Perdi o código de recuperação.</summary><p>Enquanto você lembra a senha, está tudo bem: em <b>Ajustes → Novo código de recuperação</b> você gera outro (o antigo deixa de valer). Guarde o novo num lugar seguro.</p></details>
+<details><summary>Se eu apagar uma foto na nuvem, ela some do meu celular ou computador?</summary><p>Não. Apagar na nuvem remove só a cópia do servidor. E o contrário também: apagar no aparelho não apaga na nuvem. Para mandar de novo o que foi apagado na nuvem, use <b>Sincronizar agora</b>.</p></details>
+<details><summary>O administrador consegue ver as minhas fotos?</summary><p>Não. Os seus arquivos são criptografados com uma chave que só a sua senha (ou o seu código de recuperação) abre. O administrador cuida das contas e do espaço, mas não abre os arquivos.</p></details>
+<details><summary>Posso usar no celular e no computador ao mesmo tempo?</summary><p>Sim, com a mesma conta. Tudo vai para a mesma nuvem e o que já existe lá não é enviado de novo. Em <b>Ajustes → Dispositivos conectados</b> você vê onde a conta está aberta.</p></details>
+<details><summary>Meu espaço acabou.</summary><p>O envio para e o app avisa. Libere espaço (tela <b>Limpeza</b> ou apagando o que não precisa) ou fale com o administrador para contratar mais GB.</p></details>
+<details><summary>O app pede para atualizar e não deixa usar. Por quê?</summary><p>As atualizações trazem correções de segurança, por isso são obrigatórias. É rápido: toque ou clique em <b>Atualizar</b> e em menos de um minuto você volta a usar.</p></details>
+<details><summary>Funciona no iPhone ou no Mac?</summary><p>Ainda não. Por enquanto há versões para Android, Windows e Linux.</p></details>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>© ATHENA · projeto pessoal de Marcio Schuenk</span><span><a href="index.html">Página inicial</a><a href="index.html#baixar">Baixar</a><a href="https://github.com/MarcioSchuenk/athena-releases/releases">Versões</a></span></div></footer>
+<script>
+// Abas por endereço (#android, #windows…); sem JavaScript tudo aparece em sequência.
+document.body.classList.remove('nojs');
+const tabs = ['android', 'windows', 'linux', 'usar', 'duvidas'];
+function show() {
+  const h = location.hash.slice(1); const el = h && document.getElementById(h);
+  const t = tabs.includes(h) ? h : el ? el.closest('.tut')?.id : null;
+  const cur = t || (/Windows/.test(navigator.userAgent) ? 'windows' : /Android/.test(navigator.userAgent) ? 'android' : /Linux/.test(navigator.userAgent) ? 'linux' : 'android');
+  document.querySelectorAll('.tut').forEach((s) => s.classList.toggle('on', s.id === cur));
+  document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.t === cur));
+  if (el && !tabs.includes(h)) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+  else if (tabs.includes(h)) window.scrollTo({ top: document.querySelector('.tabs').offsetTop - 64 });
+}
+addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>
