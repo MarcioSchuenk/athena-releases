@@ -1,8 +1,11 @@
 # ATHENA — downloads
 
-Versões do aplicativo Android **ATHENA** (sincronização de fotos e vídeos para o seu servidor).
+**Página oficial: https://marcioschuenk.github.io/athena-releases/**
 
-A versão mais recente está em [Releases](../../releases/latest). O app verifica esta página e exige a
-atualização sempre que sair uma versão nova.
+Versões do aplicativo Android **ATHENA** (nuvem própria de fotos e vídeos: backup automático, criptografia por conta, álbuns e links compartilhados).
 
-Este repositório contém apenas os APKs; o código-fonte é privado.
+- Baixar a versão mais recente: [athena.apk](https://github.com/MarcioSchuenk/athena-releases/releases/latest/download/athena.apk)
+- Histórico de versões: [Releases](../../releases)
+- O app verifica este repositório e se atualiza sozinho.
+
+Este repositório contém a página oficial e os APKs; o código-fonte é privado.

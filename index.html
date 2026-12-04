@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ATHENA · Sua nuvem de fotos e vídeos, no seu servidor</title>
+<meta name="description" content="ATHENA é uma nuvem própria de fotos, vídeos e arquivos: backup automático do celular, criptografia por conta, álbuns, links compartilhados e um console de administração. App Android e servidor próprio.">
+<meta name="theme-color" content="#05030f">
+<meta property="og:title" content="ATHENA · Sua nuvem de fotos e vídeos">
+<meta property="og:description" content="Backup automático, criptografia por conta, álbuns e links compartilhados, tudo no seu servidor.">
+<meta property="og:image" content="https://marcioschuenk.github.io/athena-releases/assets/inicio.webp">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#05030f;--bg2:#0b0720;--surface:rgba(24,17,58,.62);--line:rgba(167,139,250,.18);--tx:#efecff;--tx2:#b9b3e0;--mut:#8f89bd;--v:#8b5cf6;--b:#38bdf8;--p:#f0abfc;--ok:#34d399;
+ --grad:linear-gradient(135deg,#8b5cf6,#38bdf8);--d:'Space Grotesk',system-ui,sans-serif;--s:'Inter',system-ui,sans-serif;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f4f2ff;--bg2:#ebe8ff;--surface:rgba(255,255,255,.85);--line:rgba(91,63,208,.16);--tx:#1b1740;--tx2:#3d3868;--mut:#6b6699;--v:#7c3aed;--b:#0ea5e9;color-scheme:light}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:1rem/1.65 var(--s);background:var(--bg);color:var(--tx);overflow-x:hidden;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(1100px 700px at 12% -8%,rgba(124,58,237,.34),transparent 60%),radial-gradient(900px 600px at 105% 10%,rgba(14,116,244,.24),transparent 60%),radial-gradient(900px 700px at 40% 105%,rgba(217,70,239,.14),transparent 60%);background-attachment:fixed}
+@media (prefers-color-scheme:light){body{background-image:radial-gradient(1100px 700px at 12% -8%,rgba(167,139,250,.4),transparent 60%),radial-gradient(900px 600px at 105% 10%,rgba(56,189,248,.26),transparent 60%)}}
+a{color:var(--b)}img{max-width:100%;display:block}svg.i{width:1.3em;height:1.3em;fill:currentColor;flex:none}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+nav{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font:700 1.15rem var(--d);letter-spacing:.24em;color:var(--tx);text-decoration:none}.brand img{width:34px;height:34px;border-radius:10px}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}nav ul a{color:var(--tx2);text-decoration:none;font-size:.93rem;font-weight:500}nav ul a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:14px;font:600 .98rem var(--s);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s}
+.btn.p{background:var(--grad);color:#fff;box-shadow:0 14px 34px -14px rgba(139,92,246,.95)}.btn.p:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.s{background:var(--surface);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}.btn.s:hover{background:rgba(139,92,246,.16)}.btn.sm{height:40px;padding:0 18px;font-size:.9rem;border-radius:12px}
+.hero{padding:150px 0 70px;text-align:center;position:relative}
+.hero .logo{width:92px;height:92px;border-radius:26px;margin:0 auto 26px;box-shadow:0 0 0 1px var(--line),0 0 70px rgba(139,92,246,.55)}
+.tag{display:inline-block;font:600 .78rem var(--s);letter-spacing:.14em;text-transform:uppercase;color:var(--b);padding:6px 14px;border:1px solid var(--line);border-radius:30px;background:var(--surface);margin-bottom:22px}
+h1{font:700 clamp(2.4rem,6vw,4.2rem)/1.08 var(--d);letter-spacing:-.025em;max-width:16ch;margin:0 auto}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:60ch;margin:22px auto 0;color:var(--tx2);font-size:1.15rem}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.meta{margin-top:18px;color:var(--mut);font-size:.88rem}
+.phones{display:flex;gap:22px;justify-content:center;margin:64px auto 0;perspective:1400px}
+.phone{width:min(240px,26vw);border-radius:30px;padding:7px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.04));box-shadow:0 40px 80px -30px #000,0 0 0 1px var(--line)}
+.phone img{border-radius:24px;width:100%}.phone:nth-child(1){transform:translateY(34px) rotate(-3deg)}.phone:nth-child(3){transform:translateY(34px) rotate(3deg)}.phone:nth-child(2){transform:scale(1.07);z-index:2}
+section{padding:90px 0}.eyebrow{font:600 .8rem var(--s);letter-spacing:.16em;text-transform:uppercase;color:var(--b)}
+h2{font:700 clamp(1.8rem,4vw,2.7rem)/1.15 var(--d);letter-spacing:-.02em;margin:10px 0 14px}.sub{color:var(--tx2);max-width:62ch;font-size:1.06rem}
+.grid{display:grid;gap:18px;margin-top:44px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;backdrop-filter:blur(14px);transition:border-color .2s,transform .2s}.card:hover{border-color:rgba(139,92,246,.5);transform:translateY(-3px)}
+.ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--grad);color:#fff;margin-bottom:18px;box-shadow:0 12px 26px -12px rgba(139,92,246,.9)}.ico svg{width:26px;height:26px}
+.card h3{font:600 1.15rem var(--d);margin-bottom:8px}.card p{color:var(--tx2);font-size:.97rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.split.rev .shot{order:-1}
+.shot{display:flex;justify-content:center}.shot .phone{width:min(290px,70vw);transform:none}
+.shot.wide img{border-radius:18px;box-shadow:0 40px 80px -30px #000,0 0 0 1px var(--line)}
+.list{list-style:none;padding:0;margin-top:22px;display:grid;gap:14px}.list li{display:flex;gap:14px;color:var(--tx2)}.list li b{color:var(--tx)}.list svg{color:var(--ok);margin-top:3px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;position:relative}.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--grad);color:#fff;font:700 1rem var(--d);margin-bottom:16px}
+.step h3{font:600 1.05rem var(--d);margin-bottom:6px}.step p{color:var(--tx2);font-size:.93rem}
+.diagram{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:44px}
+.node{padding:16px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-align:center;min-width:150px}.node b{display:block;font:600 1rem var(--d)}.node span{font-size:.82rem;color:var(--mut)}.arrow{color:var(--v);font-size:1.6rem}
+.sec{background:linear-gradient(180deg,transparent,rgba(139,92,246,.07),transparent)}
+.notes{margin-top:36px;display:grid;gap:14px}.rel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 22px}.rel h4{font:600 1rem var(--d);display:flex;justify-content:space-between;gap:12px}.rel h4 span{color:var(--mut);font:400 .85rem var(--s)}.rel p{color:var(--tx2);font-size:.93rem;margin-top:6px;white-space:pre-line}
+.final{text-align:center}.final .card{padding:56px 28px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(56,189,248,.14)),var(--surface)}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}footer a{color:var(--tx2);text-decoration:none;margin-left:18px}
+@media (max-width:900px){nav ul{display:none}.g3{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:30px}.split.rev .shot{order:0}.phone:nth-child(1),.phone:nth-child(3){display:none}.phone{width:min(260px,70vw)}.phones{margin-top:50px}}
+@media (max-width:560px){.g3,.g2,.steps{grid-template-columns:1fr}section{padding:64px 0}.hero{padding-top:120px}.arrow{transform:rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="#"><img src="assets/logo.svg" alt="">ATHENA</a>
+<ul><li><a href="#recursos">Recursos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#admin">Administração</a></li><li><a href="#novidades">Novidades</a></li></ul>
+<a class="btn p sm" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest/download/athena.apk">Baixar app</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<img class="logo" src="assets/logo.svg" alt="Logo do ATHENA">
+<span class="tag">Nuvem própria · Android + servidor</span>
+<h1>Suas fotos e vídeos, <em>no seu servidor</em>.</h1>
+<p class="lead">O ATHENA guarda automaticamente o que você grava e fotografa, organiza em álbuns, deixa compartilhar por link e protege tudo com criptografia. Sem mensalidade, sem terceiros.</p>
+<div class="cta"><a class="btn p" id="dl" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest/download/athena.apk"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar o app para Android</a>
+<a class="btn s" href="#como-funciona">Como funciona</a></div>
+<p class="meta" id="ver">Android 10 ou superior · atualização automática</p>
+<div class="phones"><div class="phone"><img src="assets/fotos.webp" alt="Tela Fotos com linha do tempo" loading="lazy"></div><div class="phone"><img src="assets/inicio.webp" alt="Tela inicial com backup em dia"></div><div class="phone"><img src="assets/ferramentas.webp" alt="Ferramentas: liberar espaço, limpeza, álbuns e links" loading="lazy"></div></div>
+</div></header>
+
+<section id="recursos"><div class="wrap">
+<span class="eyebrow">Recursos</span><h2>Tudo que uma nuvem de fotos precisa</h2>
+<p class="sub">Feito para o dia a dia: o celular envia sozinho, você encontra, organiza e compartilha com poucos toques.</p>
+<div class="grid g3">
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg></div><h3>Backup automático</h3><p>Escolha as pastas e pronto: fotos, vídeos, músicas e documentos sobem em segundo plano, só o que falta, com retomada se a rede cair. Pausa sozinho com bateria baixa.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg></div><h3>Criptografia por conta</h3><p>Cada conta tem a própria chave. Nem os administradores do servidor conseguem abrir suas fotos. Há um código de recuperação para o caso de esquecer a senha.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4 2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z"/></svg></div><h3>Linha do tempo e busca</h3><p>Navegue por mês, filtre por tipo, pasta de origem ou data, procure pelo nome e marque favoritos. Rolagem rápida mesmo com milhares de itens.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4zm0 16 3-3.85 2.14 2.58 3-3.87L19 20H6z"/></svg></div><h3>Álbuns, inclusive compartilhados</h3><p>Crie álbuns e convide outras pessoas pelo nome de usuário: elas veem tudo, acrescentam as próprias fotos e nunca apagam as dos outros.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></div><h3>Links compartilhados</h3><p>Envie fotos a quem não tem conta: link com validade e senha opcional. Você vê o que cada link compartilha, com miniaturas, e revoga quando quiser.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg></div><h3>Liberar espaço no celular</h3><p>Apague do aparelho o que já está seguro na nuvem, só depois de conferido pelo hash. Escolha por tipo, os 10 mais pesados, o que tem mais de 1 ano ou tudo.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg></div><h3>Limpeza inteligente</h3><p>Encontra fotos parecidas (rajadas e repetidas) e as borradas, para você revisar e apagar o que não precisa e economizar espaço.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg></div><h3>Vídeos que tocam rápido</h3><p>O servidor gera uma prévia leve de cada vídeo, então ele abre e toca sem baixar o original. O original fica guardado para download.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></div><h3>Visualizador e editor</h3><p>Zoom de pinça, deslizar entre fotos, toque duplo para favoritar, girar e cortar em proporções. Edições viram uma cópia, o original continua intacto.</p></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+<div><span class="eyebrow">No celular</span><h2>Simples de usar, bonito de olhar</h2>
+<p class="sub">Três abas: <b>Início</b> mostra o estado do backup e seu espaço; <b>Fotos</b> é a sua galeria na nuvem; <b>Ajustes</b> concentra pastas, segurança e aparência.</p>
+<ul class="list">
+<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Progresso ao vivo</b> com arquivo atual, velocidade e fila.</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Temas escuro, claro ou automático</b> e tamanho de letra ajustável.</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Alertas úteis</b>: servidor fora do ar, cota perto do limite, disco cheio.</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Várias contas</b> no mesmo servidor, cada uma com sua cota.</span></li></ul></div>
+<div class="shot"><div class="phone"><img src="assets/ajustes.webp" alt="Tela de ajustes do app" loading="lazy"></div></div>
+</div></section>
+
+<section id="como-funciona"><div class="wrap">
+<span class="eyebrow">Como funciona</span><h2>Do celular ao seu servidor, em quatro passos</h2>
+<p class="sub">O ATHENA tem duas partes: o <b>servidor</b>, que roda no seu computador ou mini-servidor (Docker), e o <b>app Android</b>.</p>
+<div class="steps">
+<div class="step"><h3>Suba o servidor</h3><p>Rode o ATHENA com Docker em casa ou na empresa. Todo o estado fica numa pasta, então migrar é copiar e subir de novo.</p></div>
+<div class="step"><h3>Instale o app e entre</h3><p>Baixe o APK, abra e entre com o usuário que o administrador criou. No primeiro acesso você define sua senha.</p></div>
+<div class="step"><h3>Escolha as pastas</h3><p>Selecione câmera, WhatsApp, downloads ou qualquer pasta. O app calcula o espaço e mostra o que vai enviar.</p></div>
+<div class="step"><h3>Pronto: backup contínuo</h3><p>Cada arquivo é identificado pelo SHA-256: o app envia só o que falta e o servidor confere a integridade, sem duplicar.</p></div>
+</div>
+<div class="diagram"><div class="node"><b>Seu celular</b><span>app ATHENA</span></div><span class="arrow">→</span><div class="node"><b>Conexão segura</b><span>HTTPS · túnel</span></div><span class="arrow">→</span><div class="node"><b>Seu servidor</b><span>dados criptografados</span></div></div>
+</div></section>
+
+<section id="seguranca" class="sec"><div class="wrap">
+<span class="eyebrow">Segurança e privacidade</span><h2>Seus arquivos são seus, e só seus</h2>
+<p class="sub">Pensado para que a pessoa que administra o servidor não precise (nem consiga) ver o que os outros guardam.</p>
+<div class="grid g3">
+<div class="card"><h3>Criptografia por conta</h3><p>AES-256-GCM, com uma chave por arquivo derivada da chave da conta. A chave da conta é protegida pela sua senha e por um código de recuperação.</p></div>
+<div class="card"><h3>Verificação em duas etapas</h3><p>Ative o 2FA com qualquer app autenticador (Google Authenticator, Aegis, Authy). O código não pode ser reutilizado.</p></div>
+<div class="card"><h3>Transparência</h3><p>Você vê os aparelhos conectados e pode desconectá-los. Acessos administrativos e mudanças na sua conta geram avisos dentro do app.</p></div>
+<div class="card"><h3>Links sob controle</h3><p>Validade, senha com no mínimo 8 caracteres e limite de tentativas. Revogar apaga o acesso na hora.</p></div>
+<div class="card"><h3>Recuperação por e-mail</h3><p>Esqueceu a senha? Um código enviado ao seu e-mail cadastrado permite redefinir, e o código de recuperação reabre seus arquivos cifrados.</p></div>
+<div class="card"><h3>Sem terceiros</h3><p>Nada de contas em nuvens de terceiros: os dados ficam no seu hardware, e o acesso externo usa só uma conexão de saída (nenhuma porta aberta).</p></div>
+</div></div></section>
+
+<section id="admin"><div class="wrap split rev">
+<div class="shot wide"><img src="assets/console-dash.webp" alt="Console de administração: painel" loading="lazy"></div>
+<div><span class="eyebrow">Para administradores</span><h2>Console e app de administração</h2>
+<p class="sub">Quem cuida do servidor tem um console web (na rede local) e as mesmas ferramentas dentro do app, para administrar de qualquer lugar.</p>
+<ul class="list">
+<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Painel</b> com espaço do servidor, conteúdo por tipo e uso por usuário.</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Usuários, perfis e cotas</b> (super admin, admin e usuário), senha provisória e 2FA.</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Relatório</b> de crescimento e previsão de quando o disco enche.</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Discos, saúde e auditoria</b>: adicione discos, acompanhe filas, backup e erros, e veja quem fez o quê.</span></li></ul></div>
+</div></section>
+
+<section id="novidades" class="sec"><div class="wrap">
+<span class="eyebrow">Novidades</span><h2>Histórico de versões</h2>
+<p class="sub">O app avisa e atualiza sozinho. Também dá para ver as novidades dentro dele, em <b>Ajustes → Sobre → Novidades</b>.</p>
+<div class="notes" id="notes"><div class="rel"><p>Carregando…</p></div></div>
+<p style="margin-top:18px"><a href="https://github.com/MarcioSchuenk/athena-releases/releases">Ver todas as versões no GitHub →</a></p>
+</div></section>
+
+<section class="final"><div class="wrap"><div class="card">
+<h2>Leve sua nuvem para o bolso</h2><p class="sub" style="margin:0 auto">Baixe o app, entre com a conta criada pelo administrador do seu servidor e deixe o backup por conta do ATHENA.</p>
+<div class="cta"><a class="btn p" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest/download/athena.apk"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Baixar o APK</a><a class="btn s" href="https://github.com/MarcioSchuenk/athena-releases/releases/latest">Ver versão mais recente</a></div>
+<p class="meta">Ao instalar, o Android pede para permitir a instalação de apps desta fonte. O app é assinado e se atualiza sozinho depois.</p>
+</div></div></section>
+
+<footer><div class="wrap"><span>© ATHENA · projeto pessoal de Marcio Schuenk</span><span><a href="https://github.com/MarcioSchuenk/athena-releases/releases">Versões</a><a href="https://github.com/MarcioSchuenk/athena-releases">GitHub</a></span></div></footer>
+
+<script>
+// Versão mais recente e histórico a partir das releases públicas (se a API não responder, os links acima continuam valendo).
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+fetch('https://api.github.com/repos/MarcioSchuenk/athena-releases/releases?per_page=30').then((r) => r.json()).then((l) => {
+  const rel = l.filter((x) => /^v?\d+\.\d+\.\d+/.test(x.tag_name) && !x.prerelease && !x.draft);
+  if (!rel.length) return;
+  const apk = rel[0].assets.find((a) => a.name === 'athena.apk');
+  document.getElementById('ver').textContent = `Versão ${rel[0].tag_name.replace(/^v/, '')}${apk ? ' · ' + (apk.size / 1048576).toFixed(0) + ' MB' : ''} · Android 10 ou superior · atualização automática`;
+  document.getElementById('notes').innerHTML = rel.slice(0, 12).map((x) => `<div class="rel"><h4>Versão ${esc(x.tag_name.replace(/^v/, ''))}<span>${new Date(x.published_at).toLocaleDateString('pt-BR')}</span></h4>${x.body ? `<p>${esc(x.body.replace(/\n*Página oficial:.*$/is, '').trim())}</p>` : ''}</div>`).join('');
+}).catch(() => { document.getElementById('notes').innerHTML = '<div class="rel"><p>Veja o histórico completo na página de versões do GitHub.</p></div>'; });
+</script>
+</body>
+</html>
