@@ -12,6 +12,6 @@ Aplicativos do **ATHENA** (nuvem própria de fotos, vídeos e arquivos: backup a
 | Linux .deb (Ubuntu, Mint, Pop!_OS, Debian) | [athena-desktop_amd64.deb](https://github.com/MarcioSchuenk/athena-releases/releases/download/desktop/athena-desktop_amd64.deb) |
 
 - Histórico de versões: [Releases](../../releases)
-- Os apps verificam este repositório e se atualizam sozinhos. A versão de computador só instala atualizações assinadas digitalmente.
+- Os apps verificam este repositório e se atualizam sozinhos, e só instalam atualizações com a assinatura oficial do ATHENA (no Android, a assinatura do APK; no computador, o `latest.json` assinado com o hash de cada instalador).
 
 Este repositório contém a página oficial e os instaladores; o código-fonte é privado.

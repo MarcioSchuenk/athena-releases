@@ -74,13 +74,16 @@
 
 <section id="seguranca" class="sec"><div class="wrap">
 <span class="eyebrow">Segurança e privacidade</span><h2>Seus arquivos são seus, e só seus</h2>
-<p class="sub">Seus arquivos ficam em um servidor criptografado, com a sua chave: nem quem administra o servidor consegue ver o que você guarda.</p>
+<p class="sub">Seus arquivos ficam criptografados no servidor com a chave da sua conta. O administrador cuida das contas e do espaço, mas o ATHENA não dá a ele nenhuma forma de abrir o que você guarda, e quem copiasse o disco do servidor só encontraria dados embaralhados.</p>
 <div class="grid g3">
-<div class="card"><h3>Criptografia por conta</h3><p>AES-256-GCM, com uma chave por arquivo derivada da chave da conta. A chave da conta é protegida pela sua senha e por um código de recuperação.</p></div>
+<div class="card"><h3>Criptografia por conta</h3><p>AES-256-GCM, com uma chave própria e aleatória para cada arquivo, guardada protegida pela chave da sua conta. Essa chave só abre com a sua senha ou com o seu código de recuperação.</p></div>
+<div class="card"><h3>Conta protegida</h3><p>Senhas guardadas com scrypt (uma proteção lenta de propósito, que dificulta adivinhar), limite de tentativas por pessoa e por endereço e verificação em duas etapas obrigatória para quem administra.</p></div>
 <div class="card"><h3>Verificação em duas etapas</h3><p>Ative o 2FA com qualquer app autenticador (Google Authenticator, Aegis, Authy). O código não pode ser reutilizado.</p></div>
 <div class="card"><h3>Transparência</h3><p>Você vê os aparelhos conectados e pode desconectá-los. Acessos administrativos e mudanças na sua conta geram avisos dentro do app.</p></div>
 <div class="card"><h3>Links sob controle</h3><p>Validade, senha com no mínimo 8 caracteres e limite de tentativas. Revogar apaga o acesso na hora.</p></div>
 <div class="card"><h3>Recuperação por e-mail</h3><p>Esqueceu a senha? Um código enviado ao seu e-mail cadastrado permite redefinir, e o código de recuperação reabre seus arquivos cifrados.</p></div>
+<div class="card"><h3>Atualizações assinadas</h3><p>Os apps só instalam atualizações com a assinatura digital oficial do ATHENA. Uma versão adulterada é recusada antes de ser instalada.</p></div>
+<div class="card"><h3>Integridade conferida</h3><p>Cada arquivo é conferido pela impressão digital (SHA-256) ao chegar. Se algum deixar de abrir, o app avisa e o próximo <b>Sincronizar agora</b> envia de novo.</p></div>
 <div class="card"><h3>Sem terceiros</h3><p>Nada de nuvens de terceiros: os arquivos ficam no servidor do ATHENA, protegidos por criptografia, e não são usados para anúncios nem análise.</p></div>
 </div></div></section>
 

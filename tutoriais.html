@@ -79,7 +79,7 @@ table.keys{border-collapse:collapse;margin-top:16px;width:100%;max-width:640px}t
 
 <h3 class="part"><span>Parte 2</span>Primeiro acesso</h3>
 <ol class="how">
-<li><b class="t">Entre com a sua conta</b><p>Digite o <b>usuário</b> e a <b>senha provisória</b> que você recebeu e toque em <b>Entrar</b>.</p></li>
+<li><b class="t">Entre com a sua conta</b><p>Digite o <b>usuário</b> e a <b>senha provisória</b> que você recebeu e toque em <b>Entrar</b> (ou na tecla <b>Ir</b> do teclado). A senha provisória vale 7 dias: se vencer, peça outra ao administrador.</p></li>
 <li><b class="t">Crie a sua senha</b><p>O app pede uma senha nova, só sua (mínimo de 8 caracteres). Digite a senha provisória no primeiro campo e a nova senha nos outros dois.</p></li>
 <li><b class="t">Guarde o código de recuperação</b><p>Aparece um código parecido com <b>ABCD-EFGH-…</b>. <b>Anote num papel ou num lugar seguro.</b> Se um dia você esquecer a senha, só esse código devolve as suas fotos, porque elas ficam criptografadas com uma chave só sua.</p></li>
 <li><b class="t">Dê as permissões</b><p>O Android vai perguntar se o ATHENA pode acessar <b>fotos e vídeos</b>: escolha <b>Permitir tudo</b> (se escolher "algumas", só elas vão para a nuvem). Permita também as <b>notificações</b>, para ver o andamento do backup.</p></li>
@@ -93,7 +93,7 @@ table.keys{border-collapse:collapse;margin-top:16px;width:100%;max-width:640px}t
 <li><b class="t">O backup é automático</b><p>Fotos e vídeos novos vão para a nuvem sozinhos, em segundo plano. Com a bateria abaixo de 20% (fora da tomada) o envio pausa e volta depois.</p></li>
 <li><b class="t">Veja suas fotos na nuvem</b><p>Na aba <b>Drive</b> ficam todos os seus arquivos (fotos, vídeos, músicas e documentos), separadas por mês. Toque numa para abrir, deslize para ver a próxima e toque duas vezes para favoritar.</p></li>
 <li><b class="t">Libere espaço no celular</b><p>Em <b>Ferramentas → Liberar espaço</b> o app apaga do celular só o que <b>já está confirmado na nuvem</b>. O Android pede a sua confirmação antes.</p></li>
-<li><b class="t">Atualizações</b><p>Quando sai uma versão nova, o app avisa e já deixa tudo pronto: toque em <b>Atualizar</b> na tela que o Android mostrar.</p></li>
+<li><b class="t">Atualizações</b><p>Quando sai uma versão nova, o app baixa, confere a assinatura digital (só aceita a versão oficial) e deixa tudo pronto: toque em <b>Atualizar</b> na tela que o Android mostrar.</p></li>
 </ol>
 </div></section>
 
@@ -236,13 +236,15 @@ table.keys{border-collapse:collapse;margin-top:16px;width:100%;max-width:640px}t
 <h2>Dúvidas frequentes</h2>
 <div class="faq">
 <details><summary>Como consigo uma conta?</summary><p>Entre em contato com o administrador e contrate o espaço (em GB) de que precisa. Ele cria o seu usuário e te passa uma senha provisória. Não existe cadastro pelo app.</p></details>
-<details><summary>Esqueci a minha senha. E agora?</summary><p>Na tela de entrada, digite o seu usuário e clique em <b>Esqueci minha senha</b>. Se você cadastrou um e-mail de recuperação, chega um código lá. Informe também o <b>código de recuperação</b> para não perder as fotos criptografadas. Sem e-mail cadastrado, peça ao administrador para redefinir a senha.</p></details>
+<details><summary>Esqueci a minha senha. E agora?</summary><p>Na tela de entrada, digite o seu usuário e clique em <b>Esqueci minha senha</b>. Se você cadastrou um e-mail de recuperação, chega um código lá. Informe também o <b>código de recuperação</b> para não perder as fotos criptografadas. Sem e-mail cadastrado (ou se o código não chegar), peça ao administrador para redefinir a senha: no próximo acesso o app pede o código de recuperação para reabrir as suas fotos.</p></details>
 <details><summary>Perdi o código de recuperação.</summary><p>Enquanto você lembra a senha, está tudo bem: em <b>Ajustes → Novo código de recuperação</b> você gera outro (o antigo deixa de valer). Guarde o novo num lugar seguro.</p></details>
 <details><summary>Se eu apagar uma foto na nuvem, ela some do meu celular ou computador?</summary><p>Não. Apagar na nuvem remove só a cópia do servidor. E o contrário também: apagar no aparelho não apaga na nuvem. Para mandar de novo o que foi apagado na nuvem, use <b>Sincronizar agora</b>.</p></details>
 <details><summary>O administrador consegue ver as minhas fotos?</summary><p>Não. Os seus arquivos são criptografados com uma chave que só a sua senha (ou o seu código de recuperação) abre. O administrador cuida das contas e do espaço, mas não abre os arquivos.</p></details>
 <details><summary>Posso usar no celular e no computador ao mesmo tempo?</summary><p>Sim, com a mesma conta. Tudo vai para a mesma nuvem e o que já existe lá não é enviado de novo. Em <b>Ajustes → Dispositivos conectados</b> você vê onde a conta está aberta.</p></details>
 <details><summary>Meu espaço acabou.</summary><p>O envio para e o app avisa. Libere espaço (tela <b>Limpeza</b> ou apagando o que não precisa) ou fale com o administrador para contratar mais GB.</p></details>
 <details><summary>O app pede para atualizar e não deixa usar. Por quê?</summary><p>As atualizações trazem correções de segurança, por isso são obrigatórias. É rápido: toque ou clique em <b>Atualizar</b> e em menos de um minuto você volta a usar.</p></details>
+<details><summary>Apareceu um aviso de "arquivo danificado". Perdi a foto?</summary><p>Não, se ela ainda estiver no aparelho de onde saiu. O ATHENA confere os seus arquivos e retira da nuvem os que não abrem mais, avisando você. Abra o app nesse celular ou computador e toque em <b>Sincronizar agora</b>: a foto é enviada de novo.</p></details>
+<details><summary>Digitei a senha errada várias vezes e não consigo entrar.</summary><p>Depois de várias tentativas erradas, o login fica bloqueado por 15 minutos para proteger a sua conta. Espere e tente de novo, com calma.</p></details>
 <details><summary>Funciona no iPhone ou no Mac?</summary><p>Ainda não. Por enquanto há versões para Android, Windows e Linux.</p></details>
 </div>
 </div></section>
